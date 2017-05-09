@@ -37,7 +37,7 @@ HAVING td.pident IS NULL;
 # NULL
 ```  
 
-## Check for paralogs
+## Check for selfhits
 ```sql
 SELECT COUNT(*) 
 FROM biblast
