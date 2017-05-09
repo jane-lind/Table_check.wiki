@@ -10,6 +10,7 @@ GROUP BY q_org;
 SELECT *
 FROM biblast
 WHERE (pident < 50 OR (q_cov + h_cov) < 130);
+# NULL
 ```
 
 ## Check for duplicates
@@ -24,7 +25,6 @@ from biblast
 group by q_org, q_seqkey, h_org, h_seqkey, pident, q_cov, h_cov
 having NumDuplicates > 1;
 # NULL
-
 ````
 
 ## Check for one-directional hits
@@ -42,4 +42,5 @@ HAVING td.pident IS NULL;
 SELECT COUNT(*) 
 FROM biblast
 WHERE q_org = h_org AND q_seqkey = h_seqkey;
+# Number
 ```
