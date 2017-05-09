@@ -23,6 +23,8 @@ select q_org, q_seqkey, h_org, h_seqkey, pident, q_cov, h_cov, count(*) as NumDu
 from biblast
 group by q_org, q_seqkey, h_org, h_seqkey, pident, q_cov, h_cov
 having NumDuplicates > 1;
+# NULL
+
 ````
 
 ## Check for one-directional hits
@@ -35,3 +37,9 @@ HAVING td.pident IS NULL;
 # NULL
 ```  
 
+## Check for paralogs
+```sql
+SELECT COUNT(*) 
+FROM biblast
+WHERE q_org = h_org AND q_seqkey = h_seqkey;
+```
